@@ -41,29 +41,80 @@ void truth(Node* pliste){
 	printf("\n");
 }
 
-void dreamnail(Heap* ppile){
-	
+void dreamnail(Node* pnode){
+	if(pnode==NULL){
+		printf("pile is empty\n");
+	} else{
+		printf("%d->",pnode->value);
+		if(pnode->pNext!=NULL){
+			dreamnail(pnode->pNext);
+		}
+	}
+}
 
-void shakra(Heap* ring,int a){
+void shakra(Heap* ring,int a){	//empile
 	//process
 	Node* pNew=Radiance(a);
 	pNew->pNext=ring->pHead;
 	ring->pHead=pNew;
 }
 
-
+void essence(Heap* ring, int* pnmb){
+	//sécurité
+	if(ring==NULL){
+		printf("pile vide\n");
+	} else if(pnmb==NULL){
+		printf("erreur\n");
+	} else {
+		//variables
+		Node* temp;
+		int val;
+		temp=ring->pHead;
+		val=temp->value;
+		ring->pHead=ring->pHead->pNext;
+		free(temp);
+		*pnmb=val;
+		printf("dépilé %d\n",*pnmb);
+	}
+}
 
 int main(){
 	Heap* stri=malloc(sizeof(Heap));
-	stri->size=21
 	if(stri==NULL){
-		exit(5);
+		exit(515);
 	}
+	Heap* pair=malloc(sizeof(Heap));
+	if(pair==NULL){
+		exit(616);
+	}
+	Heap* impair=malloc(sizeof(Heap));
+	if(impair==NULL){
+		exit(717);
+	}
+	int a;
+	stri->size=21;
+	pair->size=0;
+	impair->size=0;
 	for (int i=0; i<21; i++){
 		shakra(stri, i);
 	}
-	truth(stri->pHead);
-	
+	dreamnail(stri->pHead);
+	//depilement pair/impair
+	while(stri->pHead!=NULL){
+		essence(stri,&a);
+		if(a%2==0){
+			shakra(pair,a);
+		} else {
+			shakra(impair,a);
+		}
+	}
+	printf("\n");
+	dreamnail(stri->pHead);
+	printf("\n");
+	dreamnail(pair->pHead);
+	printf("\n");
+	dreamnail(impair->pHead);
+	printf("\n");
 	
 return 0;
 }
